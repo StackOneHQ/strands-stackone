@@ -1,11 +1,8 @@
 """Tests for StackOne tool wrappers."""
 
-import json
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
-import pytest
-
-from strands_stackone.tools import make_strands_tool, make_search_tool, make_execute_tool
+from strands_stackone.tools import make_execute_tool, make_search_tool, make_strands_tool
 
 
 class TestMakeStrandsTool:
@@ -37,13 +34,13 @@ class TestMakeStrandsTool:
         so_tool = self._make_mock_so_tool()
         strands_tool = make_strands_tool(so_tool)
 
-        # The underlying StackOne tool's execute should be callable
-        so_tool.execute.assert_not_called()
+        assert strands_tool(id="123") == so_tool.execute.return_value
+        so_tool.execute.assert_called_once_with({"id": "123"})
 
     def test_required_params_derived_from_nullable(self):
         so_tool = self._make_mock_so_tool()
         strands_tool = make_strands_tool(so_tool)
-        schema = strands_tool.tool_spec["inputSchema"]
+        schema = strands_tool.tool_spec["inputSchema"]["json"]
         assert "id" in schema["required"]
         assert "fields_" not in schema["required"]
 
