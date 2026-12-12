@@ -52,6 +52,9 @@ version_scheme = "no-guess-dev"
 [tool.hatch.build.targets.wheel]
 packages = ["src/strands_stackone"]
 
+[tool.hatch.envs.default]
+features = ["dev"]
+
 [tool.hatch.envs.default.scripts]
 test = "pytest {args}"
 lint = "ruff check src tests"
