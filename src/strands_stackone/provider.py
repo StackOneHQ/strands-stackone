@@ -9,7 +9,7 @@ from typing import Any
 
 from stackone_ai import StackOneToolSet
 
-from strands_stackone.tools import make_strands_tool, make_search_tool, make_execute_tool
+from strands_stackone.tools import make_execute_tool, make_search_tool, make_strands_tool
 
 logger = logging.getLogger(__name__)
 

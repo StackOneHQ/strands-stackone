@@ -3,8 +3,6 @@
 import os
 from unittest.mock import MagicMock, patch
 
-import pytest
-
 from strands_stackone import StackOneToolProvider
 
 
@@ -169,8 +167,10 @@ class TestPackageStructure:
 
     def test_import_provider(self):
         from strands_stackone import StackOneToolProvider
+
         assert StackOneToolProvider is not None
 
     def test_all_exports(self):
         import strands_stackone
+
         assert "StackOneToolProvider" in strands_stackone.__all__

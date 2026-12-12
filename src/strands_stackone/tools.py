@@ -8,9 +8,9 @@ import json
 import logging
 from typing import Any
 
-from strands import tool
 from stackone_ai import StackOneToolSet
 from stackone_ai.models import StackOneTool
+from strands import tool
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ def make_strands_tool(so_tool: StackOneTool) -> Any:
         "required": required,
     }
 
-    @tool(name=tool_name, description=tool_description, inputSchema=input_schema)
+    @tool(name=tool_name, description=tool_description, inputSchema={"json": input_schema})
     def _stackone_action(**kwargs: Any) -> dict[str, Any]:
         result = so_tool.execute(kwargs)
         return result
@@ -98,11 +98,13 @@ def make_search_tool(
                         "required": not v.get("nullable", True),
                     }
 
-            results.append({
-                "action_name": t.name,
-                "description": t.description,
-                "parameters": param_info,
-            })
+            results.append(
+                {
+                    "action_name": t.name,
+                    "description": t.description,
+                    "parameters": param_info,
+                }
+            )
 
         return {
             "status": "success",

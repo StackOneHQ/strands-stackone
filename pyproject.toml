@@ -24,7 +24,8 @@ classifiers = [
 ]
 dependencies = [
     "strands-agents>=1.0.0",
-    "stackone-ai[mcp]>=2.6.0",
+    # v3 removed the search_tools API used by this provider.
+    "stackone-ai[mcp]>=2.6.0,<3",
     "pydantic>=2.0.0",
 ]
 
@@ -51,6 +52,9 @@ version_scheme = "no-guess-dev"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/strands_stackone"]
+
+[tool.hatch.envs.default]
+features = ["dev"]
 
 [tool.hatch.envs.default.scripts]
 test = "pytest {args}"
