@@ -63,3 +63,16 @@ def test_oidc_token_only_in_publish_job() -> None:
             if _grants_oidc(job.get("permissions")):
                 granted.append(f"{name} jobs.{job_id}")
     assert granted == ["publish.yml jobs.publish"]
+
+
+def test_checkout_does_not_persist_token() -> None:
+    """No job pushes back, so the GITHUB_TOKEN must not stay in git config for later steps to read."""
+    persisted = [
+        f"{name} jobs.{job_id}"
+        for name, workflow in _workflows()
+        for job_id, job in (workflow.get("jobs") or {}).items()
+        for step in job.get("steps") or []
+        if str(step.get("uses", "")).startswith("actions/checkout@")
+        and (step.get("with") or {}).get("persist-credentials") is not False
+    ]
+    assert not persisted, "checkout steps persisting credentials:\n" + "\n".join(persisted)
