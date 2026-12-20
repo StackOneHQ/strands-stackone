@@ -27,6 +27,9 @@ dependencies = [
     # v3 removed the search_tools API used by this provider.
     "stackone-ai[mcp]>=2.6.0,<3",
     "pydantic>=2.0.0",
+    # Floor for a transitive dependency (via requests and botocore): 2.8.1 fixes
+    # CVE-2026-141412, CVE-2026-141413 and CVE-2026-141414.
+    "urllib3>=2.8.1",
 ]
 
 [project.optional-dependencies]
